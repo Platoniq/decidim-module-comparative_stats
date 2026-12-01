@@ -20,5 +20,17 @@ module Decidim
     config_accessor :stats_cache_expiration_time do
       24.hours
     end
+
+    # Record the global counts of every endpoint once a day with a self-scheduling job (SnapshotJob), for the
+    # "Global stats timeline" of Decidim 0.31+ endpoints. Needs a persistent ActiveJob backend (e.g. Sidekiq).
+    # Set to false to use cron and the decidim_comparative_stats:snapshot task instead.
+    config_accessor :schedule_snapshots do
+      true
+    end
+
+    # Hour of the day (server time zone) for the daily snapshot
+    config_accessor :snapshot_hour do
+      3
+    end
   end
 end
