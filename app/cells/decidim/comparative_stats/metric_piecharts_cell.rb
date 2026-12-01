@@ -15,18 +15,18 @@ module Decidim
         model
       end
 
+      # Metric names come from the old Metrics API (users, comments...) or from 0.31 statistics (*_count)
       def title(name)
-        return t "decidim.comparative_stats.metrics.users.title" if name == "users"
-
-        t "decidim.metrics.#{name}.title"
+        t("decidim.comparative_stats.metrics.#{name}.title",
+          default: [:"decidim.metrics.#{name}.title", :"decidim.statistics.#{name}_count", name.to_s.humanize])
       end
 
+      # { "users" => { "Endpoint A" => 120, "Endpoint B" => 80 }, ... }
       def metrics
         metrics = {}
         endpoints.each do |endpoint|
-          endpoint.api.fetch_global_metrics.data.metrics.each do |item|
-            metrics[item.name] ||= {}
-            metrics[item.name][endpoint.name] = item.count
+          endpoint.global_metrics.counts.each do |name, count|
+            (metrics[name] ||= {})[endpoint.name] = count
           end
         end
         metrics

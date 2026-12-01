@@ -8,11 +8,16 @@ module Decidim::ComparativeStats
     self.table_name = "decidim_comparative_stats_endpoints"
 
     belongs_to :organization, foreign_key: :decidim_organization_id, class_name: "Decidim::Organization"
+    has_many :snapshots, foreign_key: :decidim_comparative_stats_endpoint_id, class_name: "Decidim::ComparativeStats::Snapshot", dependent: :delete_all
 
     scope :active, -> { where(active: true) }
 
     def api
       @api ||= ApiFetcher.new endpoint
+    end
+
+    def global_metrics
+      @global_metrics ||= GlobalMetrics.new(self)
     end
 
     def self.log_presenter_class_for(_log)

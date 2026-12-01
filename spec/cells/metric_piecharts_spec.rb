@@ -9,22 +9,16 @@ module Decidim::ComparativeStats
     subject { cell("decidim/comparative_stats/metric_piecharts", model).call }
 
     let(:model) do
-      [double(
-        api: double(fetch_global_metrics: api_call),
-        name: "Example endpoint"
-      )]
+      [double(global_metrics: double(counts: { "users" => 5, "comments" => 3 }), name: "Example endpoint")]
     end
 
-    let(:api_call) do
-      double(data: double(metrics: [users]))
-    end
-
-    let(:users) do
-      double(name: "users", count: 5)
-    end
-
-    it "renders the cell" do
+    it "renders a chart per metric" do
       expect(subject).to have_css("#pie_chart_users")
+      expect(subject).to have_css("#pie_chart_comments")
+    end
+
+    it "titles the charts" do
+      expect(subject).to have_content("Registered users")
     end
   end
 end

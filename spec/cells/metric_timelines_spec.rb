@@ -9,18 +9,7 @@ module Decidim::ComparativeStats
     subject { cell("decidim/comparative_stats/metric_timelines", model).call }
 
     let(:model) do
-      [double(
-        api: double(fetch_global_history_metrics: api_call),
-        name: "Example endpoint"
-      )]
-    end
-
-    let(:api_call) do
-      double(data: double(metrics: [users]))
-    end
-
-    let(:users) do
-      double(name: "users", history: [double(key: "2020-01-01", value: 4)])
+      [double(global_metrics: double(history: { "users" => { "2020-01-01" => 4 } }), name: "Example endpoint")]
     end
 
     it "renders the cell" do
