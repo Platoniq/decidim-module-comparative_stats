@@ -40,6 +40,9 @@ ca:
           update: "%{user_name} ha actualitzat el punt API %{resource_name}"
       endpoints:
         add: Afegeix una URL de Decidim
+      metrics:
+        users:
+          title: Usuaris registrats
       widgets:
         embed_modal:
           fullscreen: Mostrar en pantalla completa

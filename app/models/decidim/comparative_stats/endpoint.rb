@@ -12,6 +12,8 @@ module Decidim::ComparativeStats
 
     scope :active, -> { where(active: true) }
 
+    after_create_commit { SnapshotJob.ensure_scheduled }
+
     def api
       @api ||= ApiFetcher.new endpoint
     end

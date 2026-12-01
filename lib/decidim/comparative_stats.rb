@@ -24,5 +24,13 @@ module Decidim
 
     # Sets the expiration time for the statistic data.
     mattr_accessor :stats_cache_expiration_time, default: 24.hours
+
+    # Record the global counts of every endpoint once a day with a self-scheduling job (SnapshotJob), for the
+    # "Global stats timeline" of Decidim 0.31+ endpoints. Needs a persistent ActiveJob backend (e.g. Sidekiq).
+    # Set to false to use cron and the decidim_comparative_stats:snapshot task instead.
+    mattr_accessor :schedule_snapshots, default: true
+
+    # Hour of the day (server time zone) for the daily snapshot
+    mattr_accessor :snapshot_hour, default: 3
   end
 end

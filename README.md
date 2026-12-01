@@ -51,6 +51,10 @@ bundle exec rails decidim_comparative_stats:webpacker:install
 bundle exec rails db:migrate
 ```
 
+The "Global stats timeline" of endpoints running Decidim 0.31+ is built from a daily copy of their
+numbers, recorded by a background job that schedules itself (see below). It only needs a persistent
+ActiveJob backend, which production Decidim installations already have (e.g. Sidekiq).
+
 Depending on your Decidim version, choose the corresponding Comparative stats version to ensure
 compatibility:
 
@@ -72,7 +76,12 @@ homepage statistics of the endpoint instead, and "Global stats timeline" is buil
 those numbers stored in this installation, so it starts on the first day the endpoint is read.
 Endpoints running 0.30 or older keep their full metrics and history.
 
-To record a point every day even when nobody opens the graphs, run this task daily (cron or similar):
+This daily copy schedules itself: a background job (`Decidim::ComparativeStats::SnapshotJob`) records
+the numbers of every active endpoint once a day and queues its next run. It starts when an endpoint is
+added or a graph is shown, so there is nothing to set up beyond the usual ActiveJob backend of a Decidim
+installation (e.g. Sidekiq). See the `schedule_snapshots` and `snapshot_hour` options below.
+
+If you prefer cron, set `schedule_snapshots` to `false` and run this task daily instead:
 
 ```bash
 bundle exec rails decidim_comparative_stats:snapshot
@@ -90,6 +99,9 @@ with this content:
 
 Decidim::ComparativeStats.configure do |config|
   config.stats_cache_expiration_time = 2.hour
+  # daily snapshot for the Global stats timeline of 0.31+ endpoints
+  config.schedule_snapshots = true # false to use cron + decidim_comparative_stats:snapshot instead
+  config.snapshot_hour = 3         # hour of the day, server time zone
 end
 ```
 
