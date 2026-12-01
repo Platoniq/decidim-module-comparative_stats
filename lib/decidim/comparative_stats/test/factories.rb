@@ -10,4 +10,11 @@ FactoryBot.define do
     organization { create(:organization) }
     active { true }
   end
+
+  factory :snapshot, class: "Decidim::ComparativeStats::Snapshot" do
+    endpoint
+    name { "users" }
+    date { Time.zone.today }
+    value { 1 }
+  end
 end
