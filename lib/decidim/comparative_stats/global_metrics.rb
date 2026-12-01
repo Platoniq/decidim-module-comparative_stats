@@ -34,6 +34,7 @@ module Decidim
         @counts ||= begin
           counts = metric_counts || stat_counts || {}
           record(counts)
+          SnapshotJob.ensure_scheduled if counts.any?
           counts
         end
       end
