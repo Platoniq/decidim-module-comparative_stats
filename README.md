@@ -65,6 +65,19 @@ compatibility:
 | 1.6.x                     | 0.30.x                      |
 | 1.7.x                     | 0.31.x                      |
 
+### Global stats on Decidim 0.31+ endpoints
+
+Decidim 0.31 removed the Metrics API. For endpoints running 0.31 or later, "Global stats" shows the
+homepage statistics of the endpoint instead, and "Global stats timeline" is built from a daily copy of
+those numbers stored in this installation, so it starts on the first day the endpoint is read.
+Endpoints running 0.30 or older keep their full metrics and history.
+
+To record a point every day even when nobody opens the graphs, run this task daily (cron or similar):
+
+```bash
+bundle exec rails decidim_comparative_stats:snapshot
+```
+
 ## Configuration options
 
 API queries are cached 1 hour by default.

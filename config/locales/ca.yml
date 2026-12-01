@@ -45,6 +45,8 @@ ca:
           fullscreen: Mostrar en pantalla completa
         tabs:
           choose_valid_graph: No s'ha especificat cap gràfic vàlid. Trieu-ne un i torneu-ho a provar
+          global_stats: Estadístiques globals
+          global_stats_timeline: "Línia de temps d'estadístiques globals"
           processes_timeline: Línia de temps dels processos
           spaces_geocoded_events: Mapes agregats
     components:
